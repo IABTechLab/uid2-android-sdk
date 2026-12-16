@@ -10,8 +10,11 @@ plugins {
 }
 
 subprojects {
-    dependencyLocking {
-        lockAllConfigurations()
+    // Lock only what the published libraries ship.
+    if (!project.name.endsWith('dev-app')) {
+        configurations.matching { it.name == 'releaseRuntimeClasspath' }.configureEach {
+            it.resolutionStrategy.activateDependencyLocking()
+        }
     }
 
     apply plugin: 'com.diffplug.spotless'

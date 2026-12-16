@@ -42,10 +42,10 @@ Code style is enforced via the [Spotless Gradle plugin](https://github.com/diffp
 
 ### Dependency lock files
 
-Dependency versions are locked in a `gradle.lockfile` in each module. The build fails when a dependency resolves to a version that is not in the lock file, for example after you change `gradle/libs.versions.toml`. The lock files also let the vulnerability scan read the dependencies.
+The runtime dependencies of each published library module are locked in its `gradle.lockfile`. The build fails when a dependency resolves to a version that is not in the lock file, for example after you change `gradle/libs.versions.toml`. The lock files also let the vulnerability scan read the dependencies.
 
 After you change a dependency, update the lock files and commit them with your change:
 
 ```
-./gradlew :sdk:dependencies :prebid:dependencies :securesignals-gma:dependencies :securesignals-ima:dependencies :dev-app:dependencies :securesignals-gma-dev-app:dependencies :securesignals-ima-dev-app:dependencies --write-locks
+./gradlew :sdk:dependencies :prebid:dependencies :securesignals-gma:dependencies :securesignals-ima:dependencies --write-locks
 ```
