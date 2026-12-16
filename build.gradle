@@ -10,6 +10,10 @@ plugins {
 }
 
 subprojects {
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+
     apply plugin: 'com.diffplug.spotless'
     spotless {
         kotlin {
