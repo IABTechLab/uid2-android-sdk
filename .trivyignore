@@ -3,3 +3,6 @@
 # for more details
 # e.g.
 # CVE-2022-3996
+
+# Guava comes only through the Prebid SDK (ExoPlayer) and the Google Mobile Ads SDK. The SDK does not use Guava, and apps resolve their own Guava version.
+CVE-2026-102554 exp:2027-06-16

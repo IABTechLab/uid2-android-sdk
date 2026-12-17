@@ -39,3 +39,13 @@ For the latest instructions on how to use the SDK and plugins in this repository
 The UID2 SDK is a standalone headless library defined and published via Maven Central.  As such the `dev-app` is the primary way for developing the SDK.  Use Android Studio to open the root folder to begin development.
 
 Code style is enforced via the [Spotless Gradle plugin](https://github.com/diffplug/spotless) (using [ktlint](https://pinterest.github.io/ktlint/)). You can fix any formatting issues by running `./gradlew spotlessApply`.
+
+### Dependency lock files
+
+The runtime dependencies of each published library module are locked in its `gradle.lockfile`. The build fails when a dependency resolves to a version that is not in the lock file, for example after you change `gradle/libs.versions.toml`. The lock files also let the vulnerability scan read the dependencies.
+
+After you change a dependency, update the lock files and commit them with your change:
+
+```
+./gradlew :sdk:dependencies :prebid:dependencies :securesignals-gma:dependencies :securesignals-ima:dependencies --write-locks
+```
